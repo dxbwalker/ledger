@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Invoice, DecisionCard } from "@/lib/types";
 
 const DEMO_FIXTURES = [
+  // AUTO_PAY
   {
     label: "Linear £89",
     tag: "AUTO_PAY",
@@ -13,16 +14,72 @@ const DEMO_FIXTURES = [
     data: { vendorName: "Linear", vendorDomain: "linear.app", amount: 89, currency: "GBP", dueDate: "2026-05-15", description: "Linear – Pro Plan monthly subscription", fixtureName: "linear-89" },
   },
   {
+    label: "Notion £240",
+    tag: "AUTO_PAY",
+    color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+    data: { vendorName: "Notion", vendorDomain: "notion.so", amount: 240, currency: "GBP", dueDate: "2026-05-15", description: "Notion – Team plan monthly subscription", fixtureName: "notion-240" },
+  },
+  {
+    label: "AWS £450",
+    tag: "AUTO_PAY",
+    color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+    data: { vendorName: "Amazon Web Services", vendorDomain: "aws.amazon.com", amount: 450, currency: "GBP", dueDate: "2026-05-01", description: "AWS – Monthly compute and storage charges", fixtureName: "aws-450" },
+  },
+  {
+    label: "Stripe £125",
+    tag: "AUTO_PAY",
+    color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+    data: { vendorName: "Stripe", vendorDomain: "stripe.com", amount: 125, currency: "GBP", dueDate: "2026-05-20", description: "Stripe – Atlas annual fee", fixtureName: "stripe-125" },
+  },
+  // BATCH_REVIEW
+  {
     label: "Anthropic £45k",
     tag: "BATCH_REVIEW",
     color: "bg-amber-500/10 text-amber-400 border-amber-500/20",
     data: { vendorName: "Anthropic", vendorDomain: "anthropic.com", amount: 45000, currency: "GBP", dueDate: "2026-05-30", description: "Anthropic – Annual API usage agreement", fixtureName: "anthropic-45k" },
   },
   {
+    label: "Vercel £800",
+    tag: "BATCH_REVIEW",
+    color: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+    data: { vendorName: "Vercel", vendorDomain: "vercel.com", amount: 800, currency: "GBP", dueDate: "2026-05-25", description: "Vercel – Pro plan first invoice", fixtureName: "vercel-800-new" },
+  },
+  {
+    label: "Slack £2,400",
+    tag: "BATCH_REVIEW",
+    color: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+    data: { vendorName: "Slack", vendorDomain: "slack.com", amount: 2400, currency: "GBP", dueDate: "2026-06-01", description: "Slack – Annual Business+ renewal (4× typical monthly)", fixtureName: "slack-2400" },
+  },
+  {
+    label: "Portfolio Co £15k",
+    tag: "BATCH_REVIEW",
+    color: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+    data: { vendorName: "Portfolio Co", vendorDomain: "portfolio-co.com", amount: 15000, currency: "GBP", dueDate: "2026-05-31", description: "Portfolio Co – Consulting retainer Q2", sortCode: "20-00-00", accountNumber: "12345678", fixtureName: "portfolio-pmt-15k" },
+  },
+  // BLOCK
+  {
     label: "TechSolutions £18k",
     tag: "BLOCK",
     color: "bg-red-500/10 text-red-400 border-red-500/20",
     data: { vendorName: "TechSolutions Ltd", vendorDomain: "techsolutions.co.uk", amount: 18000, currency: "GBP", dueDate: "2026-05-10", iban: "GB29NWBK60161331926819", description: "IT infrastructure consulting services", fixtureName: "techsolutions-18k" },
+  },
+  {
+    label: "Linear BEC £450",
+    tag: "BLOCK",
+    color: "bg-red-500/10 text-red-400 border-red-500/20",
+    data: { vendorName: "Linear Technologies", vendorDomain: "linear.app", amount: 450, currency: "GBP", dueDate: "2026-05-10", iban: "GB29NWBK60161399887755", description: "Linear – Software subscription (updated bank details)", fixtureName: "linear-bec" },
+  },
+  {
+    label: "Acme Failing £3.5k",
+    tag: "BATCH_REVIEW",
+    color: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+    data: { vendorName: "Acme Corp", vendorDomain: "acmecorp.io", amount: 3500, currency: "GBP", dueDate: "2026-05-05", description: "Acme Corp – SaaS platform licence renewal", fixtureName: "acme-failing" },
+  },
+  {
+    label: "Unknown IBAN £10k",
+    tag: "BLOCK",
+    color: "bg-red-500/10 text-red-400 border-red-500/20",
+    data: { vendorName: "Unknown Vendor", vendorDomain: "unknown-vendor.io", amount: 10000, currency: "GBP", dueDate: "2026-05-08", iban: "DE89370400440532013000", description: "Professional services – payment required urgently", fixtureName: "unknown-iban" },
   },
 ];
 
@@ -94,20 +151,26 @@ export default function InboxPage() {
         </div>
 
         {/* Demo fixture buttons */}
-        <div className="px-4 py-3 border-b border-zinc-800 space-y-2">
-          <p className="text-xs text-zinc-600 mb-2">Fire demo invoice:</p>
-          {DEMO_FIXTURES.map(f => (
-            <button
-              key={f.label}
-              onClick={() => fireFixture(f)}
-              disabled={loading}
-              className={`w-full text-left px-3 py-2 rounded border text-xs font-medium transition-all hover:opacity-90 disabled:opacity-40 ${f.color}`}
-            >
-              <div className="flex items-center justify-between">
-                <span>{f.label}</span>
-                <span className="text-xs opacity-60">{f.tag}</span>
-              </div>
-            </button>
+        <div className="px-4 py-3 border-b border-zinc-800 space-y-1 overflow-y-auto max-h-[55vh]">
+          {(["AUTO_PAY", "BATCH_REVIEW", "BLOCK"] as const).map(group => (
+            <div key={group} className="mb-2">
+              <p className={`text-xs font-semibold uppercase tracking-widest mb-1 ${group === "AUTO_PAY" ? "text-emerald-600" : group === "BATCH_REVIEW" ? "text-amber-600" : "text-red-600"}`}>
+                {group.replace("_", " ")}
+              </p>
+              {DEMO_FIXTURES.filter(f => f.tag === group).map(f => (
+                <button
+                  key={f.label}
+                  onClick={() => fireFixture(f)}
+                  disabled={loading}
+                  className={`w-full text-left px-3 py-1.5 rounded border text-xs font-medium transition-all hover:opacity-90 disabled:opacity-40 mb-1 ${f.color}`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span>{f.label}</span>
+                    <span className="text-xs opacity-50">→</span>
+                  </div>
+                </button>
+              ))}
+            </div>
           ))}
         </div>
 
