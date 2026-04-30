@@ -1,0 +1,12 @@
+{
+  "id": "inv-acme-failing",
+  "vendorName": "Acme Corp",
+  "vendorDomain": "acmecorp.io",
+  "amount": 3500,
+  "currency": "GBP",
+  "dueDate": "2026-05-05",
+  "description": "Acme Corp – SaaS platform licence renewal",
+  "fixtureName": "acme-failing",
+  "expectedAction": "BATCH_REVIEW",
+  "expectedRuleId": "R07_DECLINING_VENDOR"
+}

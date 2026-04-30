@@ -1,0 +1,12 @@
+{
+  "id": "inv-anthropic-45k",
+  "vendorName": "Anthropic",
+  "vendorDomain": "anthropic.com",
+  "amount": 45000,
+  "currency": "GBP",
+  "dueDate": "2026-05-30",
+  "description": "Anthropic – Annual API usage agreement and model access",
+  "fixtureName": "anthropic-45k",
+  "expectedAction": "BATCH_REVIEW",
+  "expectedRuleId": "R06_AMOUNT_OUTLIER"
+}

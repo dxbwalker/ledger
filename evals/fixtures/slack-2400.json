@@ -1,0 +1,12 @@
+{
+  "id": "inv-slack-2400",
+  "vendorName": "Slack",
+  "vendorDomain": "slack.com",
+  "amount": 2400,
+  "currency": "GBP",
+  "dueDate": "2026-06-01",
+  "description": "Slack – Annual Business+ renewal (4× typical monthly)",
+  "fixtureName": "slack-2400",
+  "expectedAction": "BATCH_REVIEW",
+  "expectedRuleId": "R06_AMOUNT_OUTLIER"
+}

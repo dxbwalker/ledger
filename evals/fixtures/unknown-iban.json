@@ -1,0 +1,13 @@
+{
+  "id": "inv-unknown-iban",
+  "vendorName": "Unknown Vendor",
+  "vendorDomain": "unknown-vendor.io",
+  "amount": 10000,
+  "currency": "GBP",
+  "dueDate": "2026-05-08",
+  "description": "Professional services – payment required urgently",
+  "iban": "DE89370400440532013000",
+  "fixtureName": "unknown-iban",
+  "expectedAction": "BLOCK",
+  "expectedRuleId": "R03_NEW_VENDOR_THIN_SPECTER"
+}

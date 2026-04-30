@@ -1,0 +1,12 @@
+{
+  "id": "inv-aws-450",
+  "vendorName": "Amazon Web Services",
+  "vendorDomain": "aws.amazon.com",
+  "amount": 450,
+  "currency": "GBP",
+  "dueDate": "2026-05-01",
+  "description": "AWS – Monthly compute and storage charges",
+  "fixtureName": "aws-450",
+  "expectedAction": "AUTO_PAY",
+  "expectedRuleId": "R01_KNOWN_VENDOR_SMALL_RECURRING"
+}

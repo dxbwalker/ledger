@@ -1,0 +1,12 @@
+{
+  "id": "inv-vercel-800-new",
+  "vendorName": "Vercel",
+  "vendorDomain": "vercel.com",
+  "amount": 800,
+  "currency": "GBP",
+  "dueDate": "2026-05-25",
+  "description": "Vercel – Pro plan first invoice",
+  "fixtureName": "vercel-800-new",
+  "expectedAction": "BATCH_REVIEW",
+  "expectedRuleId": "R99_DEFAULT"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "inv-linear-bec",
+  "vendorName": "Linear Technologies",
+  "vendorDomain": "linear.app",
+  "amount": 450,
+  "currency": "GBP",
+  "dueDate": "2026-05-10",
+  "description": "Linear – Software subscription (updated bank details)",
+  "iban": "GB29NWBK60161399887755",
+  "fixtureName": "linear-bec",
+  "expectedAction": "BLOCK",
+  "expectedRuleId": "R05_BANK_DETAILS_MISMATCH"
+}

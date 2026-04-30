@@ -1,0 +1,12 @@
+{
+  "id": "inv-linear-89",
+  "vendorName": "Linear",
+  "vendorDomain": "linear.app",
+  "amount": 89,
+  "currency": "GBP",
+  "dueDate": "2026-05-15",
+  "description": "Linear – Pro Plan monthly subscription",
+  "fixtureName": "linear-89",
+  "expectedAction": "AUTO_PAY",
+  "expectedRuleId": "R01_KNOWN_VENDOR_SMALL_RECURRING"
+}

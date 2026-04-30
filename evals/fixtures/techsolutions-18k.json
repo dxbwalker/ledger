@@ -1,0 +1,13 @@
+{
+  "id": "inv-techsolutions-18k",
+  "vendorName": "TechSolutions Ltd",
+  "vendorDomain": "techsolutions.co.uk",
+  "amount": 18000,
+  "currency": "GBP",
+  "dueDate": "2026-05-10",
+  "iban": "GB29NWBK60161331926819",
+  "description": "TechSolutions Ltd – IT infrastructure consulting services",
+  "fixtureName": "techsolutions-18k",
+  "expectedAction": "BLOCK",
+  "expectedRuleId": "R04_FRESH_DOMAIN"
+}

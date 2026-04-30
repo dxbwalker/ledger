@@ -1,0 +1,5 @@
+.env.local
+*.db
+*.sqlite
+node_modules
+evals/

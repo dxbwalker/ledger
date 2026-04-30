@@ -1,0 +1,12 @@
+{
+  "id": "inv-stripe-125",
+  "vendorName": "Stripe",
+  "vendorDomain": "stripe.com",
+  "amount": 125,
+  "currency": "GBP",
+  "dueDate": "2026-05-20",
+  "description": "Stripe – Atlas annual fee",
+  "fixtureName": "stripe-125",
+  "expectedAction": "AUTO_PAY",
+  "expectedRuleId": "R01_KNOWN_VENDOR_SMALL_RECURRING"
+}

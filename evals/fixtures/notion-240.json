@@ -1,0 +1,12 @@
+{
+  "id": "inv-notion-240",
+  "vendorName": "Notion",
+  "vendorDomain": "notion.so",
+  "amount": 240,
+  "currency": "GBP",
+  "dueDate": "2026-05-15",
+  "description": "Notion – Team plan monthly subscription",
+  "fixtureName": "notion-240",
+  "expectedAction": "AUTO_PAY",
+  "expectedRuleId": "R01_KNOWN_VENDOR_SMALL_RECURRING"
+}

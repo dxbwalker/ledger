@@ -1,0 +1,14 @@
+{
+  "id": "inv-portfolio-pmt-15k",
+  "vendorName": "Portfolio Co",
+  "vendorDomain": "portfolio-co.com",
+  "amount": 15000,
+  "currency": "GBP",
+  "dueDate": "2026-05-31",
+  "description": "Portfolio Co – Consulting retainer Q2",
+  "sortCode": "20-00-00",
+  "accountNumber": "12345678",
+  "fixtureName": "portfolio-pmt-15k",
+  "expectedAction": "BATCH_REVIEW",
+  "expectedRuleId": "R99_DEFAULT"
+}
